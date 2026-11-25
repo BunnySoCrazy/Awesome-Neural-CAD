@@ -2,7 +2,7 @@
 # Awesome Neural CAD [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
 
 
-> 🎯 The ***first*** awesome list featuring visual paper previews - see research at a glance.
+> 🎯 The ***first*** awesome list featuring visual paper previews, now also covering CAD agents and tools.
 
 > 📚 We have also included a selection of papers that, while not strictly falling within the CAD domain, demonstrate relevant techniques and methodologies that could benefit CAD research and applications.
 
@@ -11,17 +11,25 @@
 🔥🔥🔥 Also check out our awesome list about [3D generation](https://github.com/BunnySoCrazy/Awesome-3D-Generation).
 
 #### 📚 Topics
-[Generation](#generation) • [Reconstruction](#reconstruction) • [Abstraction](#abstraction) • [Analysis](#analysis) • [Others](#others) • [Dataset](#dataset)
+[Generation](#generation) • [Agents & Tool Use](#agents--tool-use) • [Reconstruction](#reconstruction) • [Abstraction](#abstraction) • [Analysis](#analysis) • [Others](#others) • [Dataset](#dataset)
 
 
 ## Generation
 
 | Preview | Title | Publication | Links |
 |:---:|:---|:---:|:---:|
+| <img src="assets/img/CADKnitter.jpg" alt="Two assemblies with orange complementary parts fitted to blue input CAD models" width="300"> | CADKnitter: Compositional CAD Generation from Text and Geometry Guidance | SIGGRAPH Asia 2026 | [Paper](https://arxiv.org/abs/2512.11199) |
+| <img src="assets/img/FlowARBRep.jpg" alt="Stages of face-level generation above a gallery of generated B-rep models" width="300"> | FlowAR-BRep: Interleaved Autoregression and Flow Matching for Single-Stage B-Rep Generation | SIGGRAPH Asia 2026 | [Paper](https://doi.org/10.1145/3829340.3842332) |
+| <img src="assets/img/Intent2CAD.jpg" alt="Reference parts and generated CAD models across text-to-CAD representations" width="300"> | Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation | NeurIPS 2026 | [Paper](https://arxiv.org/abs/2611.03449) <br> [Code](https://github.com/JinboYang94/Intent2CAD) |
+| <img src="assets/img/DreamCAD.jpg" alt="Colorful CAD models generated from text, reference images, and point clouds" width="300"> | DreamCAD: Scaling Multi-modal CAD Generation using Differentiable Parametric Surfaces | ECCV 2026 | [Paper](https://arxiv.org/abs/2603.05607) |
 | <img src="assets/img/ParaCAD.jpg" width="300"> | Autoregressive B-Rep Shape Generation with Parametric Surfaces | SIGGRAPH 2026 | [Paper](https://arxiv.org/abs/2607.17093) <br> [Code](https://github.com/dafei-qin/ParaCAD) |
 | <img src="assets/img/BrepForge.jpg" width="300"> | BrepForge: Factorized B-rep Synthesis via Wireframe Composition and Boundary-Conditioned Surface Instantiation | SIGGRAPH 2026 | [Paper](https://arxiv.org/abs/2605.19411) |
+| <img src="assets/img/FlattenTheComplex.jpg" alt="Unconditionally generated mechanical B-rep shapes" width="300"> | Flatten the Complex: Joint B-Rep Generation via Compositional k-Cell Particles | SIGGRAPH 2026 | [Paper](https://arxiv.org/abs/2601.17733) |
+| <img src="assets/img/Img2CADSeq.jpg" alt="Gallery of generated CAD solids alongside image-conditioned examples" width="300"> | Img2CADSeq: Image-to-CAD Generation via Sequence-Based Diffusion | SIGGRAPH 2026 | [Paper](https://arxiv.org/abs/2605.13293) <br> [Code](https://github.com/Rilpraa0110/Img2CADSeq) <br> [Project](https://rilpraa0110.github.io/Img2CADSeq/) |
 | <img src="assets/img/FutureCAD.jpg" width="300"> | Towards High-Fidelity CAD Generation via LLM-Driven Program Generation and Text-Based B-Rep Primitive Grounding | ICML 2026 | [Paper](https://arxiv.org/abs/2603.11831) <br> [Code](https://github.com/JohanStackk/FutureCAD) |
 | <img src="assets/img/CME-CAD.jpg" width="300"> | CME-CAD: Heterogeneous Collaborative Multi-Expert Reinforcement Learning for CAD Code Generation | CVPR 2026 | [Paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Niu_CME-CAD_Heterogeneous_Collaborative_Multi-Expert_Reinforcement_Learning_for_CAD_Code_Generation_CVPR_2026_paper.pdf) |
+| <img src="assets/img/PointerCAD.jpg" alt="Reference and generated complex CAD models including filleted and chamfered parts" width="300"> | Pointer-CAD: Unifying B-Rep and Command Sequences via Pointer-based Edges & Faces Selection | CVPR 2026 | [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Pointer-CAD_Unifying_B-Rep_and_Command_Sequences_via_Pointer-based_Edges__CVPR_2026_paper.html) <br> [Code](https://github.com/Snitro/Pointer-CAD) |
+| <img src="assets/img/CADRefiner.jpg" alt="Real images paired with CAD outputs above examples of more complex generated parts" width="300"> | CAD-Refiner: A Unified Framework for CAD Generation and Iterative Editing | CVPR 2026 | [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Yuan_CAD-Refiner_A_Unified_Framework_for_CAD_Generation_and_Iterative_Editing_CVPR_2026_paper.html) |
 | <img src="assets/img/STEP-LLM.jpg" width="300"> | STEP-LLM: Generating CAD STEP Models from Natural Language with Large Language Models | arXiv 2026 | [Paper](https://arxiv.org/abs/2601.12641) <br> [Code](https://github.com/JasonShiii/STEP-LLM) |
 | <img src="assets/img/CADEvolve.jpg" width="300"> | CADEvolve: Creating Realistic CAD via Program Evolution | arXiv 2026 | [Paper](https://arxiv.org/abs/2602.16317) <br> [Code](https://github.com/zhemdi/CADEvolve) |
 | <img src="assets/img/ProCAD.jpg" width="300"> | Clarify Before You Draw: Proactive Agents for Robust Text-to-CAD Generation | arXiv 2026 | [Paper](https://arxiv.org/abs/2602.03045) |
@@ -30,7 +38,7 @@
 | <img src="assets/img/BrepGPT.jpg" width="300"> | BrepGPT: Autoregressive B-rep Generation with Voronoi Half-Patch | SIGGRAPH Asia 2025 | [Paper](https://arxiv.org/abs/2511.22171) <br> [Code](https://github.com/BunnySoCrazy/BrepGPT) |
 | <img src="assets/img/AutoBrep.jpg" width="300"> | AutoBrep: Autoregressive B-Rep Generation with Unified Topology and Geometry | SIGGRAPH Asia 2025 | [Paper](https://arxiv.org/abs/2512.03018) <br> [Code](https://github.com/AutodeskAILab/AutoBrep) |
 | <img src="assets/img/GeoCAD.jpg" width="300"> | GeoCAD: Local Geometry-Controllable CAD Generation | NeurIPS 2025 | [Paper](https://arxiv.org/abs/2506.10337) <br> [Code](https://github.com/Zhanwei-Z/GeoCAD) |
-| <img src="assets/img/CAD-Coder.jpg" width="300"> | CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward | arXiv 2025 | [Paper](https://arxiv.org/abs/2505.19713) |
+| <img src="assets/img/CAD-Coder.jpg" width="300"> | CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward | NeurIPS 2025 | [Paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/564a224e88f2490f3c1deaae877d37e3-Abstract-Conference.html) |
 | <img src="assets/img/Stitch-A-Shape.jpg" width="300"> | Stitch-A-Shape: Bottom-up Learning for B-Rep Generation | SIGGRAPH 2025 | [Paper](https://dl.acm.org/doi/pdf/10.1145/3721238.3730661) |
 | <img src="assets/img/BrepDiff.jpg" width="300"> | BrepDiff: Single-stage B-rep Diffusion Model | SIGGRAPH 2025 | [Paper](https://dl.acm.org/doi/pdf/10.1145/3721238.3730698) <br> [Project](https://brepdiff.github.io/) |
 | <img src="assets/img/HoLa.jpg" width="300"> | HoLa: B-Rep Generation using a Holistic Latent Representation | SIGGRAPH 2025 | [Paper](https://arxiv.org/abs/2504.14257) <br> [Project](https://vcc.tech/research/2025/HolaBRep) |
@@ -45,16 +53,16 @@
 | <img src="assets/img/CAD_Code_Generation.jpg" width="400"> | Generating CAD Code with Vision-Language Models for 3D Designs | ICLR 2025 | [Paper](https://arxiv.org/abs/2410.05340)  <br> [Code](https://github.com/Kamel773/CAD_Code_Generation) |
 | <img src="assets/img/DontMeshwithMe.jpg" width="400"> | Don’t Mesh with Me: Generating Constructive Solid Geometry Instead of Meshes by Fine-Tuning a Code-Generation LLM | arXiv 2024 | [Paper](https://arxiv.org/abs/2411.15279) |
 | <img src="assets/img/CAD-MLLM.jpg" width="400"> | CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation With MLLM | arXiv 2024 | [Paper](https://arxiv.org/abs/2411.04954) <br> [Project](https://cad-mllm.github.io/) |
-| <img src="assets/img/text2CAD.jpg" width="400"> | Text2CAD: Text to 3D CAD Generation via Technical Drawings | NeurIPS 2024 | [Paper](https://arxiv.org/abs/2411.06206) <br> [Code](https://github.com/SadilKhan/Text2CAD) <br> [Project](https://sadilkhan.github.io/text2cad-project/) |
+| <img src="assets/img/text2CAD.jpg" width="400"> | Text2CAD: Generating Sequential CAD Designs from Beginner-to-Expert Level Text Prompts | NeurIPS 2024 | [Paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/0e5b96f97c1813bb75f6c28532c2ecc7-Abstract-Conference.html) <br> [Code](https://github.com/SadilKhan/Text2CAD) <br> [Project](https://sadilkhan.github.io/text2cad-project/) |
 | <img src="assets/img/CadVLM.jpg" width="400"> | CadVLM: Bridging Language and Vision in the Generation of Parametric CAD Sketches | ECCV 2024 | [Paper](https://arxiv.org/abs/2409.17457)|
 | <img src="assets/img/BrepGen.jpg" width="400"> | BrepGen: A B-rep Generative Diffusion Model with Structured Latent Geometry | SIGGRAPH 2024 | [Paper](https://arxiv.org/abs/2401.15563) <br> [Code](https://github.com/samxuxiang/BrepGen) |
 | <img src="assets/img/LEGO_Micro_Buildings.jpg" width="400"> | Learn to Create Simple LEGO Micro Buildings | SIGGRAPH Asia 2024 | [Paper](https://dlnext.acm.org/doi/pdf/10.1145/3687755) <br> [Code](https://github.com/Occulte/LEGO_Buildings_Generation) |
 | <img src="assets/img/Generating_3D_House_Wireframes.jpg" width="400"> | Generating 3D House Wireframes with Semantics | ECCV 2024 | [Paper](https://arxiv.org/abs/2407.12267) <br> [Project](https://vcc.tech/research/2024/3DWire) |
-| <img src="assets/img/SolidGen.jpg" width="400"> | SolidGen: An Autoregressive Model for Direct B-rep Synthesis | ICLR 2024 | [Paper](https://openreview.net/pdf?id=ZR2CDgADRo) |
+| <img src="assets/img/SolidGen.jpg" width="400"> | SolidGen: An Autoregressive Model for Direct B-rep Synthesis | TMLR 2023 | [Paper](https://openreview.net/pdf/5cdb35243d5577366d2ab99332f0cc247b2932cd.pdf) |
 | <img src="assets/img/Brep2Seq.jpg" width="400"> | Brep2Seq: A Dataset and Hierarchical Deep Learning Network for Reconstruction and Generation of Computer-Aided Design Models | JCDE 2024 | [Paper](https://academic.oup.com/jcde/article/11/1/110/7582276)  <br> [Code](https://github.com/zhangshuming0668/Brep2Seq) |
 | <img src="assets/img/vq_diff.jpg" width="400"> | VQ-CAD: Computer-Aided Design model generation with vector quantized diffusion | CAGD 2024 | [Paper](https://www.sciencedirect.com/science/article/pii/S016783962400061X) |
 | <img src="assets/img/PartNeRF.jpg" width="400"> | PartNeRF: Generating Part-Aware Editable 3D Shapes without 3D Supervision | CVPR 2023 | [Paper](https://arxiv.org/pdf/2303.09554) <br> [Code](https://github.com/ktertikas/part_nerf)  <br> [Project](https://ktertikas.github.io/part_nerf) |
-| <img src="assets/img/SketchGen.jpg" width="400"> | SketchGen: Generating Constrained CAD Sketches | ICCV 2023 | [Paper](https://proceedings.neurips.cc/paper_files/paper/2021/file/28891cb4ab421830acc36b1f5fd6c91e-Paper.pdf) <br> [Code](https://github.com/wamiq-reyaz/sketchgen) |
+| <img src="assets/img/SketchGen.jpg" width="400"> | SketchGen: Generating Constrained CAD Sketches | NeurIPS 2021 | [Paper](https://proceedings.neurips.cc/paper/2021/hash/28891cb4ab421830acc36b1f5fd6c91e-Abstract.html) <br> [Code](https://github.com/wamiq-reyaz/sketchgen) |
 | <img src="assets/img/HNCCAD.jpg" width="400"> | Hierarchical Neural Coding for Controllable CAD Model Generation | ICML 2023 | [Paper](https://arxiv.org/abs/2307.00149) <br> [Code](https://github.com/samxuxiang/hnc-cad) <br> [Project](https://hnc-cad.github.io/) |
 | <img src="assets/img/SkexGen.jpg" width="400"> | SkexGen: Autoregressive Generation of CAD Construction Sequences with Disentangled Codebooks | ICML 2022 | [Paper](https://arxiv.org/abs/2207.04632) <br> [Code](https://github.com/samxuxiang/SkexGen) <br> [Project](https://samxuxiang.github.io/skexgen) |
 | <img src="assets/img/SketchConcept.jpg" width="400"> | Discovering Design Concepts for CAD Sketches | NeurIPS 2022 | [Paper](https://arxiv.org/abs/2210.14451) <br> [Code](https://github.com/yyuezhi/SketchConcept)|
@@ -69,6 +77,23 @@
 | <img src="assets/img/StructureNet.jpg" width="400"> | StructureNet: Hierarchical Graph Networks for 3D Shape Generation | Siggraph Asia 2019 | [Paper](https://arxiv.org/abs/1908.00575) <br> [Code](https://github.com/daerduoCarey/structurenet) <br> [Project](https://cs.stanford.edu/~kaichun/structurenet/) |
 | <img src="assets/img/AtlasNet.jpg" width="400"> | AtlasNet: A Papier-Mâché Approach to Learning 3D Surface Generation | CVPR 2018 | [Paper](https://arxiv.org/abs/1802.05384) <br> [Code](https://github.com/ThibaultGROUEIX/AtlasNet) <br> [Project](https://imagine.enpc.fr/~groueixt/atlasnet/) |
 
+## Agents & Tool Use
+
+| Preview | Title | Publication / Type | Links |
+|:---:|:---|:---:|:---:|
+| <img src="assets/img/FreeCADMCP.jpg" alt="A bolt-hole flange built with an agent in a FreeCAD viewport" width="300"> | FreeCAD MCP | Open-source tool | [Code](https://github.com/neka-nat/freecad-mcp) |
+| <img src="assets/img/CADMAGEDDON.jpg" alt="Examples of polygonal meshes and their reconstructed CAD geometry" width="300"> | CADMAGEDDON: High-Fidelity CAD Reconstruction with Local Inference | arXiv 2026 | [Paper](https://arxiv.org/abs/2611.22563) <br> [Code](https://github.com/kulibinai/cadmageddon) |
+| <img src="assets/img/AgenticCADedit.jpg" alt="An assembly before and after an agent adds a block and fasteners" width="300"> | AgenticCADedit: A Stateful, Tool-Mediated Agentic Approach to Multimodal 3D CAD Editing | arXiv 2026 | [Paper](https://arxiv.org/abs/2609.29621) <br> [Project](https://agenticcadedit.github.io/) <br> [Code](https://github.com/agenticCADedit/agenticCADedit) |
+| <img src="assets/img/AgentCAD.jpg" alt="A model in the AgentCAD workbench" width="300"> | AgentCAD | Open-source project | [Code](https://github.com/n3r/AgentCAD) |
+| <img src="assets/img/Build123dMCP.jpg" alt="Isometric render of a validated mounting bracket built with build123d-mcp" width="300"> | build123d-mcp | Open-source tool | [Code](https://github.com/pzfreo/build123d-mcp) |
+| <img src="assets/img/FusionMCP.jpg" alt="A keyboard assembly in Autodesk Fusion alongside a request for an exploded view" width="300"> | Autodesk Fusion MCP | Product integration | [Blog](https://aps.autodesk.com/blog/bringing-fusion-claude-creative-work) <br> [Docs](https://help.autodesk.com/view/fusion360/ENU/?guid=FMCP-OVERVIEW) |
+| <img src="assets/img/Zookeeper.jpg" alt="A parametric model created in Zoo Design Studio with Zookeeper" width="300"> | Zoo Zookeeper | Product and technical blog | [Technical blog](https://zoo.dev/research/zookeeper) <br> [Demo](https://zoo.dev/blog/announcing-zookeeper) |
+| <img src="assets/img/cadassistant.jpg" alt="CAD-Assistant examples of CAD tasks and resulting models" width="300"> | CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers | ICCV 2025 | [Paper](https://arxiv.org/abs/2412.13810) <br> [Project](https://cadassistant.github.io/) |
+| <img src="assets/img/ToolCAD.jpg" alt="A mount before and after ToolCAD adds a reinforcing rib" width="300"> | ToolCAD: Exploring Tool-Using Large Language Models in Text-to-CAD Generation with Reinforcement Learning | Findings of ACL 2026 | [Paper](https://aclanthology.org/2026.findings-acl.1160/) |
+| <img src="assets/img/IterCAD.jpg" alt="A CAD part before and after IterCAD adds two cylindrical bosses" width="300"> | IterCAD: An Iterative Multimodal Agent for Visually-Grounded CAD Generation and Editing | arXiv 2026 | [Paper](https://arxiv.org/abs/2606.13368) |
+| <img src="assets/img/ArtisanCAD.jpg" alt="Industrial CAD part variants generated by ArtisanCAD" width="300"> | ArtisanCAD: An Industrial-Level CAD Agent with Expert-Grounded Knowledge Distillation | arXiv 2026 | [Paper](https://arxiv.org/abs/2607.05750) |
+| <img src="assets/img/PhysicsInTheLoop.jpg" alt="CAD design examples evaluated under different loading requirements" width="300"> | Physics-in-the-Loop: A Hybrid Agentic Architecture for Validated CAD Engineering Design | IJCAI 2026 | [Paper](https://ijcai.org/proceedings/2026/714) |
+
 ## Reconstruction
 
 | Preview | Title | Publication | Links |
@@ -76,7 +101,6 @@
 | <img src="assets/img/PaCo.jpg" width="300"> | Parametric Point Cloud Completion for Polygonal Surface Reconstruction | CVPR 2025 | [Paper](https://arxiv.org/pdf/2503.08363) <br> [Project](https://parametric-completion.github.io/) |
 | <img src="assets/img/CAD2Program.png" width="300"> | From 2D CAD Drawings to 3D Parametric Models: A Vision-Language Approach | AAAI 2025 | [Paper](https://arxiv.org/abs/2412.11892) <br> [Project](https://manycore-research.github.io/CAD2Program/) |
 | <img src="assets/img/BGPSeg.jpg" width="300"> | BGPSeg: Boundary-Guided Primitive Instance Segmentation of Point Clouds | TIP 2025 | [Paper](https://ieeexplore.ieee.org/abstract/document/10896454) |
-| <img src="assets/img/cadassistant.jpg" width="300"> | CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers | ICCV 2025 | [Paper](https://arxiv.org/pdf/2412.13810) |
 | <img src="assets/img/picasso.png" width="300"> | PICASSO: A Feed-Forward Framework for Parametric Inference of CAD Sketches via Rendering Self-Supervision | WACV 2025 | [Paper](https://arxiv.org/pdf/2407.13394) |
 | <img src="assets/img/recode.jpg" width="300"> | CAD-Recode: Reverse Engineering CAD Code from Point Clouds | ICCV 2025 | [Paper](https://arxiv.org/pdf/2412.14042) <br> [Code](https://github.com/filaPro/cad-recode) |
 | <img src="assets/img/davinci.png" width="300"> | DAVINCI: A Single-Stage Architecture for Constrained CAD Sketch Inference | BMVC 2024 | [Paper](https://arxiv.org/pdf/2410.22857) |

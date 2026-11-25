@@ -4,6 +4,7 @@
 <head>
     <meta name="google-site-verification" content="hhzDH9tlQt9gzC0f_6h6HCzluV5CSjmeyxKu_arxhdo" />
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Awesome Neural CAD</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
@@ -208,7 +209,26 @@
             width: 100%;
         }
 
+        #agents--tool-use .cards-container {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            padding: 0;
+        }
+
+        #agents--tool-use .card img {
+            height: auto;
+            aspect-ratio: 16 / 9;
+            background-color: #edf0f3;
+        }
+
         @media (max-width: 768px) {
+            .header {
+                margin-bottom: 24px;
+            }
+
+            h1 {
+                font-size: 2.25em;
+            }
+
             .main-container {
                 flex-direction: column;
             }
@@ -217,11 +237,31 @@
                 position: static;
                 min-width: auto;
                 width: 100%;
+                box-sizing: border-box;
             }
             
+            .nav-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .nav-menu li {
+                margin: 0;
+            }
+
+            .content {
+                padding-right: 0;
+            }
+
+            #agents--tool-use {
+                margin-top: 20px;
+            }
+
             .cards-container {
                 grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
                 padding: 10px;
+                box-sizing: border-box;
             }
         }
     </style>
@@ -235,7 +275,7 @@
         </a>
 
         <p>
-            The first curated list of Neural Computer-Aided Design (CAD) papers with visual previews.
+            The first curated list of neural CAD papers with visual previews, now including CAD agents and tools.
         </p>
         <a href="https://github.com/BunnySoCrazy/Awesome-Neural-CAD" class="github-button" target="_blank">
             <i class="fab fa-github"></i>
@@ -249,6 +289,7 @@
         <nav class="sidebar">
             <ul class="nav-menu">
                 <li><a href="#generation">Generation</a></li>
+                <li><a href="#agents--tool-use">Agents &amp; Tool Use</a></li>
                 <li><a href="#reconstruction">Reconstruction</a></li>
                 <li><a href="#abstraction">Abstraction</a></li>
                 <li><a href="#analysis">Analysis</a></li>
@@ -263,6 +304,50 @@
     <div id="generation" class="section">
         <h2 class="section-title">Generation</h2>
         <div class="cards-container">
+
+            <div class="card">
+                <img src="assets/img/CADKnitter.jpg" alt="Two assemblies with orange complementary parts fitted to blue input CAD models">
+                <div class="card-content">
+                    <div class="card-title">CADKnitter: Compositional CAD Generation from Text and Geometry Guidance</div>
+                    <div class="card-info">SIGGRAPH Asia 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2512.11199">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/FlowARBRep.jpg" alt="Stages of face-level generation above a gallery of generated B-rep models">
+                <div class="card-content">
+                    <div class="card-title">FlowAR-BRep: Interleaved Autoregression and Flow Matching for Single-Stage B-Rep Generation</div>
+                    <div class="card-info">SIGGRAPH Asia 2026</div>
+                    <div class="card-links">
+                        <a href="https://doi.org/10.1145/3829340.3842332">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/Intent2CAD.jpg" alt="Reference parts and generated CAD models across text-to-CAD representations">
+                <div class="card-content">
+                    <div class="card-title">Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation</div>
+                    <div class="card-info">NeurIPS 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2611.03449">Paper</a> <a href="https://github.com/JinboYang94/Intent2CAD">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/DreamCAD.jpg" alt="Colorful CAD models generated from text, reference images, and point clouds">
+                <div class="card-content">
+                    <div class="card-title">DreamCAD: Scaling Multi-modal CAD Generation using Differentiable Parametric Surfaces</div>
+                    <div class="card-info">ECCV 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2603.05607">Paper</a>
+                    </div>
+                </div>
+            </div>
 
             <div class="card">
                 <img src="assets/img/ParaCAD.jpg" alt="Autoregressive B-Rep Shape Generation with Parametric Surfaces">
@@ -287,6 +372,28 @@
             </div>
 
             <div class="card">
+                <img src="assets/img/FlattenTheComplex.jpg" alt="Unconditionally generated mechanical B-rep shapes" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Flatten the Complex: Joint B-Rep Generation via Compositional k-Cell Particles</div>
+                    <div class="card-info">SIGGRAPH 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2601.17733">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/Img2CADSeq.jpg" alt="Gallery of generated CAD solids alongside image-conditioned examples" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Img2CADSeq: Image-to-CAD Generation via Sequence-Based Diffusion</div>
+                    <div class="card-info">SIGGRAPH 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2605.13293">Paper</a> <a href="https://github.com/Rilpraa0110/Img2CADSeq">Code</a> <a href="https://rilpraa0110.github.io/Img2CADSeq/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
                 <img src="assets/img/FutureCAD.jpg" alt="Towards High-Fidelity CAD Generation via LLM-Driven Program Generation and Text-Based B-Rep Primitive Grounding">
                 <div class="card-content">
                     <div class="card-title">Towards High-Fidelity CAD Generation via LLM-Driven Program Generation and Text-Based B-Rep Primitive Grounding</div>
@@ -304,6 +411,28 @@
                     <div class="card-info">CVPR 2026</div>
                     <div class="card-links">
                         <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Niu_CME-CAD_Heterogeneous_Collaborative_Multi-Expert_Reinforcement_Learning_for_CAD_Code_Generation_CVPR_2026_paper.pdf">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/PointerCAD.jpg" alt="Reference and generated complex CAD models including filleted and chamfered parts" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Pointer-CAD: Unifying B-Rep and Command Sequences via Pointer-based Edges &amp; Faces Selection</div>
+                    <div class="card-info">CVPR 2026</div>
+                    <div class="card-links">
+                        <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Pointer-CAD_Unifying_B-Rep_and_Command_Sequences_via_Pointer-based_Edges__CVPR_2026_paper.html">Paper</a> <a href="https://github.com/Snitro/Pointer-CAD">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/CADRefiner.jpg" alt="Real images paired with CAD outputs above examples of more complex generated parts" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">CAD-Refiner: A Unified Framework for CAD Generation and Iterative Editing</div>
+                    <div class="card-info">CVPR 2026</div>
+                    <div class="card-links">
+                        <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yuan_CAD-Refiner_A_Unified_Framework_for_CAD_Generation_and_Iterative_Editing_CVPR_2026_paper.html">Paper</a>
                     </div>
                 </div>
             </div>
@@ -400,9 +529,9 @@
                 <img src="assets/img/CAD-Coder.jpg" alt="CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward">
                 <div class="card-content">
                     <div class="card-title">CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward</div>
-                    <div class="card-info">arXiv 2025</div>
+                    <div class="card-info">NeurIPS 2025</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/abs/2505.19713">Paper</a>
+                        <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/564a224e88f2490f3c1deaae877d37e3-Abstract-Conference.html">Paper</a>
                     </div>
                 </div>
             </div>
@@ -562,12 +691,12 @@
             </div>
         
             <div class="card">
-                <img src="assets/img/text2CAD.jpg" alt="Text2CAD: Text to 3D CAD Generation via Technical Drawings">
+                <img src="assets/img/text2CAD.jpg" alt="Text2CAD: Generating Sequential CAD Designs from Beginner-to-Expert Level Text Prompts">
                 <div class="card-content">
-                    <div class="card-title">Text2CAD: Text to 3D CAD Generation via Technical Drawings</div>
+                    <div class="card-title">Text2CAD: Generating Sequential CAD Designs from Beginner-to-Expert Level Text Prompts</div>
                     <div class="card-info">NeurIPS 2024</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/abs/2411.06206">Paper</a> <a href="https://github.com/SadilKhan/Text2CAD">Code</a> <a href="https://sadilkhan.github.io/text2cad-project/">Project</a>
+                        <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/0e5b96f97c1813bb75f6c28532c2ecc7-Abstract-Conference.html">Paper</a> <a href="https://github.com/SadilKhan/Text2CAD">Code</a> <a href="https://sadilkhan.github.io/text2cad-project/">Project</a>
                     </div>
                 </div>
             </div>
@@ -620,9 +749,9 @@
                 <img src="assets/img/SolidGen.jpg" alt="SolidGen: An Autoregressive Model for Direct B-rep Synthesis">
                 <div class="card-content">
                     <div class="card-title">SolidGen: An Autoregressive Model for Direct B-rep Synthesis</div>
-                    <div class="card-info">ICLR 2024</div>
+                    <div class="card-info">TMLR 2023</div>
                     <div class="card-links">
-                        <a href="https://openreview.net/pdf?id=ZR2CDgADRo">Paper</a>
+                        <a href="https://openreview.net/pdf/5cdb35243d5577366d2ab99332f0cc247b2932cd.pdf">Paper</a>
                     </div>
                 </div>
             </div>
@@ -664,9 +793,9 @@
                 <img src="assets/img/SketchGen.jpg" alt="SketchGen: Generating Constrained CAD Sketches">
                 <div class="card-content">
                     <div class="card-title">SketchGen: Generating Constrained CAD Sketches</div>
-                    <div class="card-info">ICCV 2023</div>
+                    <div class="card-info">NeurIPS 2021</div>
                     <div class="card-links">
-                        <a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/28891cb4ab421830acc36b1f5fd6c91e-Paper.pdf">Paper</a> <a href="https://github.com/wamiq-reyaz/sketchgen">Code</a>
+                        <a href="https://proceedings.neurips.cc/paper/2021/hash/28891cb4ab421830acc36b1f5fd6c91e-Abstract.html">Paper</a> <a href="https://github.com/wamiq-reyaz/sketchgen">Code</a>
                     </div>
                 </div>
             </div>
@@ -815,6 +944,151 @@
             </div>
         
         </div>
+    </div>
+
+    <section id="agents--tool-use" class="section" aria-labelledby="agents--tool-use-title">
+        <h2 class="section-title" id="agents--tool-use-title">Agents &amp; Tool Use</h2>
+        <div class="cards-container">
+
+            <div class="card">
+                <img src="assets/img/FreeCADMCP.jpg" alt="A bolt-hole flange built with an agent in a FreeCAD viewport">
+                <div class="card-content">
+                    <div class="card-title">FreeCAD MCP</div>
+                    <div class="card-info">Open-source tool</div>
+                    <div class="card-links">
+                        <a href="https://github.com/neka-nat/freecad-mcp">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/CADMAGEDDON.jpg" alt="Examples of polygonal meshes and their reconstructed CAD geometry">
+                <div class="card-content">
+                    <div class="card-title">CADMAGEDDON: High-Fidelity CAD Reconstruction with Local Inference</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2611.22563">Paper</a>
+                        <a href="https://github.com/kulibinai/cadmageddon">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/AgenticCADedit.jpg" alt="An assembly before and after an agent adds a block and fasteners">
+                <div class="card-content">
+                    <div class="card-title">AgenticCADedit: A Stateful, Tool-Mediated Agentic Approach to Multimodal 3D CAD Editing</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2609.29621">Paper</a>
+                        <a href="https://agenticcadedit.github.io/">Project</a>
+                        <a href="https://github.com/agenticCADedit/agenticCADedit">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/AgentCAD.jpg" loading="lazy" alt="A model in the AgentCAD workbench">
+                <div class="card-content">
+                    <div class="card-title">AgentCAD</div>
+                    <div class="card-info">Open-source project</div>
+                    <div class="card-links">
+                        <a href="https://github.com/n3r/AgentCAD">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/Build123dMCP.jpg" loading="lazy" alt="Isometric render of a validated mounting bracket built with build123d-mcp">
+                <div class="card-content">
+                    <div class="card-title">build123d-mcp</div>
+                    <div class="card-info">Open-source tool</div>
+                    <div class="card-links">
+                        <a href="https://github.com/pzfreo/build123d-mcp">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/FusionMCP.jpg" loading="lazy" alt="A keyboard assembly in Autodesk Fusion alongside a request for an exploded view">
+                <div class="card-content">
+                    <div class="card-title">Autodesk Fusion MCP</div>
+                    <div class="card-info">Product integration</div>
+                    <div class="card-links">
+                        <a href="https://aps.autodesk.com/blog/bringing-fusion-claude-creative-work">Blog</a>
+                        <a href="https://help.autodesk.com/view/fusion360/ENU/?guid=FMCP-OVERVIEW">Docs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/Zookeeper.jpg" loading="lazy" alt="A parametric model created in Zoo Design Studio with Zookeeper">
+                <div class="card-content">
+                    <div class="card-title">Zoo Zookeeper</div>
+                    <div class="card-info">Product and technical blog</div>
+                    <div class="card-links">
+                        <a href="https://zoo.dev/research/zookeeper">Technical blog</a>
+                        <a href="https://zoo.dev/blog/announcing-zookeeper">Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/cadassistant.jpg" loading="lazy" alt="CAD-Assistant examples of CAD tasks and resulting models">
+                <div class="card-content">
+                    <div class="card-title">CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers</div>
+                    <div class="card-info">ICCV 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2412.13810">Paper</a>
+                        <a href="https://cadassistant.github.io/">Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/ToolCAD.jpg" loading="lazy" alt="A mount before and after ToolCAD adds a reinforcing rib">
+                <div class="card-content">
+                    <div class="card-title">ToolCAD: Exploring Tool-Using Large Language Models in Text-to-CAD Generation with Reinforcement Learning</div>
+                    <div class="card-info">Findings of ACL 2026</div>
+                    <div class="card-links">
+                        <a href="https://aclanthology.org/2026.findings-acl.1160/">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/IterCAD.jpg" loading="lazy" alt="A CAD part before and after IterCAD adds two cylindrical bosses">
+                <div class="card-content">
+                    <div class="card-title">IterCAD: An Iterative Multimodal Agent for Visually-Grounded CAD Generation and Editing</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2606.13368">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/ArtisanCAD.jpg" loading="lazy" alt="Industrial CAD part variants generated by ArtisanCAD">
+                <div class="card-content">
+                    <div class="card-title">ArtisanCAD: An Industrial-Level CAD Agent with Expert-Grounded Knowledge Distillation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2607.05750">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/img/PhysicsInTheLoop.jpg" loading="lazy" alt="CAD design examples evaluated under different loading requirements">
+                <div class="card-content">
+                    <div class="card-title">Physics-in-the-Loop: A Hybrid Agentic Architecture for Validated CAD Engineering Design</div>
+                    <div class="card-info">IJCAI 2026</div>
+                    <div class="card-links">
+                        <a href="https://ijcai.org/proceedings/2026/714">Paper</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
             <!-- Reconstruction Section -->
             <div id="reconstruction" class="section">
@@ -853,18 +1127,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="card">
-                        <img src="assets/img/cadassistant.jpg" alt="CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers">
-                        <div class="card-content">
-                            <div class="card-title">CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers</div>
-                            <div class="card-info">ICCV 2025</div>
-                            <div class="card-links">
-                                <a href="https://arxiv.org/pdf/2412.13810">Paper</a>
-                            </div>
-                        </div>
-                    </div>
-
 
                     <div class="card">
                         <img src="assets/img/picasso.png" alt="PICASSO: A Feed-Forward Framework for Parametric Inference of CAD Sketches via Rendering Self-Supervision">
@@ -1849,9 +2111,8 @@
 
                 </div>
             </div>
-            </div>
-
         </div>
+    </div>
 </body>
 
 
