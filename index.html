@@ -26,20 +26,90 @@
             width: 100%;
         }
 
+        .section:first-child {
+            margin-top: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
         .section-title {
             font-size: 24px;
-            margin-bottom: 20px;
-            padding-left: 20px;
+            margin: 0;
+            padding-left: 12px;
             border-left: 4px solid #3498db;
         }
 
+        .section-count {
+            color: #566372;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
         .cards-container {
+            --columns: 3;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
             gap: 20px;
-            padding: 20px;
-            width: 100%;
-            grid-auto-flow: row;
+            padding: 20px 0;
+        }
+
+        .toggle-row:not([hidden]) {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .toggle-row::before,
+        .toggle-row::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #dce1e7;
+        }
+
+        .toggle-button {
+            border: 1px solid #d5dce4;
+            border-radius: 7px;
+            background: white;
+            color: #0969b3;
+            padding: 10px 20px;
+            font: 600 14px Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        .toggle-button:hover {
+            background: #e8f3fe;
+            border-color: #3498db;
+        }
+
+        .toggle-button::after,
+        .sidebar summary::after,
+        .title-toggle::after {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin: 0 0 3px 12px;
+            border: solid currentColor;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .toggle-button[aria-expanded="true"]::after,
+        .sidebar[open] summary::after,
+        .title-toggle[aria-expanded="true"]::after {
+            transform: translateY(3px) rotate(225deg);
+        }
+
+        .sidebar summary,
+        #toggle-all {
+            display: none;
         }
 
         .card {
@@ -53,10 +123,12 @@
             height: 100%;
         }
 
-        .card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
+        @media (hover: hover) and (pointer: fine) {
+            .card:hover {
+                transform: scale(1.05);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                transition: all 0.3s ease;
+            }
         }
 
         .card img {
@@ -78,6 +150,7 @@
             font-weight: bold;
             margin-bottom: 10px;
             flex-grow: 1;
+            overflow-wrap: anywhere;
         }
 
         .card-info {
@@ -147,7 +220,6 @@
         .content {
             flex: 1;
             min-width: 0;
-            padding-right: 20px;
         }
 
         .nav-menu a.active {
@@ -206,59 +278,159 @@
             width: 100%;
         }
 
-        #agents--tool-use .cards-container {
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-            padding: 0;
-        }
-
         #agents--tool-use .card img {
             height: auto;
             aspect-ratio: 16 / 9;
             background-color: #edf0f3;
         }
 
+        @media (max-width: 1023px) {
+            .cards-container {
+                --columns: 2;
+            }
+        }
+
         @media (max-width: 768px) {
-            .header {
-                margin-bottom: 24px;
+            body {
+                padding: 12px;
             }
 
             h1 {
-                font-size: 2.25em;
+                font-size: clamp(1.4rem, 7vw, 2rem);
+                margin: 10px 0;
+            }
+
+            .header {
+                margin-bottom: 16px;
+            }
+
+            .header p,
+            .section > p {
+                font-size: 14px;
+                line-height: 1.4;
+                text-wrap: balance;
+                margin: 10px 0 0;
+            }
+
+            .github-button {
+                margin: 12px 0 0;
             }
 
             .main-container {
                 flex-direction: column;
+                gap: 20px;
             }
-            
+
             .sidebar {
                 position: static;
                 min-width: auto;
-                width: 100%;
-                box-sizing: border-box;
+                padding: 0 12px;
+                background: white;
             }
-            
+
+            .sidebar summary {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-height: 46px;
+                color: #0969b3;
+                font-size: 14px;
+                font-weight: bold;
+                cursor: pointer;
+                list-style: none;
+            }
+
+            .sidebar summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .sidebar summary::after {
+                margin-left: auto;
+                margin-right: 4px;
+            }
+
             .nav-menu {
                 display: flex;
                 flex-wrap: wrap;
                 gap: 4px;
+                padding: 10px 0;
+                border-top: 1px solid #e1e5eb;
             }
 
             .nav-menu li {
                 margin: 0;
             }
 
-            .content {
-                padding-right: 0;
+            .nav-menu a {
+                font-size: 13px;
+                padding: 11px 6px;
             }
 
-            #agents--tool-use {
-                margin-top: 20px;
+            #toggle-all:not([hidden]) {
+                display: block;
+                width: 100%;
+                margin-bottom: 12px;
+            }
+
+            .section-title {
+                font-size: 19px;
+                padding-left: 8px;
             }
 
             .cards-container {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                padding: 14px 0;
+                gap: 12px;
+            }
+
+            .card img {
+                aspect-ratio: 1.7;
+                height: auto;
+            }
+
+            .card-content {
                 padding: 10px;
-                box-sizing: border-box;
+                font-size: 13px;
+            }
+
+            .card-title {
+                flex-grow: 0;
+                line-height: 1.3;
+            }
+
+            .title-toggle {
+                position: relative;
+                padding-right: 14px;
+                cursor: pointer;
+            }
+
+            .title-toggle[aria-expanded="false"] {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 3;
+                overflow: hidden;
+            }
+
+            .title-toggle::after {
+                position: absolute;
+                right: 2px;
+                top: 4px;
+                color: #0969b3;
+            }
+
+            .card-info {
+                margin-bottom: 4px;
+            }
+
+            .card-links {
+                margin-top: 0;
+            }
+
+            .card-links a {
+                margin: 4px 6px 4px 0;
+            }
+
+            .toggle-button {
+                min-height: 44px;
             }
         }
     </style>
@@ -283,17 +455,21 @@
 
     <div class="main-container">
         <!-- Sidebar Navigation -->
-        <nav class="sidebar">
-            <ul class="nav-menu">
-                <li><a href="#generation">Generation</a></li>
-                <li><a href="#agents--tool-use">Agents &amp; Tool Use</a></li>
-                <li><a href="#reconstruction">Reconstruction</a></li>
-                <li><a href="#abstraction">Abstraction</a></li>
-                <li><a href="#analysis">Analysis</a></li>
-                <li><a href="#others">Others</a></li>
-                <li><a href="#dataset">Dataset</a></li>
-            </ul>
-        </nav>
+        <details class="sidebar" open>
+            <summary><i class="fas fa-list-ul" aria-hidden="true"></i>Browse topics</summary>
+            <nav aria-label="Topics">
+                <ul class="nav-menu">
+                    <li><a href="#generation">Generation</a></li>
+                    <li><a href="#agents--tool-use">Agents &amp; Tool Use</a></li>
+                    <li><a href="#reconstruction">Reconstruction</a></li>
+                    <li><a href="#abstraction">Abstraction</a></li>
+                    <li><a href="#analysis">Analysis</a></li>
+                    <li><a href="#others">Others</a></li>
+                    <li><a href="#dataset">Dataset</a></li>
+                </ul>
+            </nav>
+            <button id="toggle-all" class="toggle-button" type="button" hidden>Show all entries</button>
+        </details>
 
 <div class="content">
 
@@ -2575,6 +2751,206 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            const sections = document.querySelectorAll('.section');
+            const sidebar = document.querySelector('.sidebar');
+            const mobile = window.matchMedia('(max-width: 768px)');
+            const toggleAll = document.getElementById('toggle-all');
+            let previewSize = 0;
+
+            function createElement(tag, className) {
+                const element = document.createElement(tag);
+                element.className = className;
+                return element;
+            }
+
+            function toggleTitle(event) {
+                const title = event.target.closest('.title-toggle');
+                if (!title) return;
+                if (event.type === 'keydown') {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    event.preventDefault();
+                    if (event.repeat) return;
+                }
+                title.setAttribute('aria-expanded', title.getAttribute('aria-expanded') !== 'true');
+            }
+
+            function updateMobileTitles() {
+                if (!mobile.matches) return;
+                // Keep text nodes in place so browser search can reveal and scroll to a match.
+                const titles = Array.from(document.querySelectorAll('.card-title'))
+                    .filter(title => !title.closest('[hidden]'));
+                const needsToggle = titles.map(title =>
+                    title.scrollHeight > Math.round(parseFloat(getComputedStyle(title).lineHeight) * 3)
+                );
+                titles.forEach((title, i) => {
+                    if (needsToggle[i] && !title.classList.contains('title-toggle')) {
+                        title.classList.add('title-toggle');
+                        title.setAttribute('role', 'button');
+                        title.setAttribute('aria-expanded', 'false');
+                        title.tabIndex = 0;
+                    } else if (!needsToggle[i]) {
+                        resetTitle(title);
+                    }
+                });
+            }
+
+            function resetTitle(title) {
+                title.classList.remove('title-toggle');
+                title.removeAttribute('role');
+                title.removeAttribute('aria-expanded');
+                title.removeAttribute('tabindex');
+            }
+
+            function setupMobileLayout() {
+                sidebar.open = !mobile.matches;
+                if (!mobile.matches) {
+                    document.querySelectorAll('.title-toggle').forEach(resetTitle);
+                }
+            }
+
+            navLinks.forEach(link => link.addEventListener('click', () => {
+                if (mobile.matches) sidebar.open = false;
+            }));
+            sidebar.addEventListener('keydown', event => {
+                if (mobile.matches && event.key === 'Escape') {
+                    sidebar.open = false;
+                    sidebar.querySelector('summary').focus();
+                }
+            });
+
+            function setupSection(section, index) {
+                const title = section.querySelector('.section-title');
+                const heading = createElement('div', 'section-heading');
+                const count = createElement('span', 'section-count');
+                title.before(heading);
+                heading.append(title, count);
+
+                const grid = section.querySelector('.cards-container');
+                const cards = Array.from(grid.children);
+                const extra = document.createElement('div');
+                extra.id = 'more-cards-' + index;
+                const extraGrid = createElement('div', 'cards-container');
+                const row = createElement('div', 'toggle-row');
+                const toggle = createElement('button', 'toggle-button');
+                toggle.type = 'button';
+                toggle.setAttribute('aria-controls', extra.id);
+                const bottom = row.cloneNode(false);
+                const collapse = toggle.cloneNode(false);
+                collapse.textContent = 'Show less';
+                collapse.setAttribute('aria-expanded', 'true');
+                collapse.setAttribute('aria-label', 'Show less · ' + title.textContent);
+                row.append(toggle);
+                bottom.append(collapse);
+                extra.append(extraGrid, bottom);
+                section.append(row, extra);
+
+                const group = { grid, cards, extra, extraGrid, row, toggle, title, count, expanded: false };
+                toggle.addEventListener('click', () => setExpanded(group, !group.expanded));
+                collapse.addEventListener('click', () => {
+                    setExpanded(group, false);
+                    toggle.focus({ preventScroll: true });
+                    section.scrollIntoView({ block: 'start' });
+                });
+                // Reveal matches from browser find-in-page where supported.
+                extra.addEventListener('beforematch', () => setExpanded(group, true));
+                return group;
+            }
+
+            const groups = Array.from(sections, setupSection);
+
+            function renderGroup(group) {
+                const { cards, extra, row, toggle, title, count, expanded } = group;
+                const remaining = Math.max(0, cards.length - previewSize);
+                row.hidden = remaining === 0;
+                if (expanded && remaining) {
+                    extra.removeAttribute('hidden');
+                } else {
+                    extra.setAttribute('hidden', 'until-found');
+                }
+                const visible = expanded ? cards.length : cards.length - remaining;
+                count.textContent = visible + ' / ' + cards.length;
+                toggle.textContent = expanded ? 'Show less' : 'Show ' + remaining + ' more';
+                toggle.setAttribute('aria-expanded', expanded);
+                toggle.setAttribute('aria-label', toggle.textContent + ' · ' + title.textContent);
+            }
+
+            function updateControls() {
+                const expandable = groups.filter(group => group.cards.length > previewSize);
+                const expanded = expandable.every(group => group.expanded);
+                toggleAll.hidden = !expandable.length;
+                toggleAll.textContent = expanded ? 'Show previews only' : 'Show all entries';
+                toggleAll.setAttribute('aria-expanded', expanded);
+                updateMobileTitles();
+                updateActiveNav();
+            }
+
+            function setExpanded(group, expanded) {
+                group.expanded = expanded;
+                renderGroup(group);
+                updateControls();
+            }
+
+            function layoutPreviews() {
+                const columns = Number(getComputedStyle(groups[0].grid).getPropertyValue('--columns'));
+                if (previewSize === columns * 2) {
+                    updateMobileTitles();
+                    updateActiveNav();
+                    return;
+                }
+                previewSize = columns * 2;
+                groups.forEach(group => {
+                    const { grid, cards, extraGrid } = group;
+                    const size = grid.childElementCount;
+                    if (size > previewSize) {
+                        extraGrid.prepend(...cards.slice(previewSize, size));
+                    } else if (size < previewSize) {
+                        grid.append(...cards.slice(size, previewSize));
+                    }
+                    renderGroup(group);
+                });
+                updateControls();
+            }
+
+            toggleAll.setAttribute('aria-controls', groups.map(group => group.extra.id).join(' '));
+            toggleAll.addEventListener('click', () => {
+                const expand = toggleAll.getAttribute('aria-expanded') !== 'true';
+                groups.forEach(group => {
+                    group.expanded = expand;
+                    renderGroup(group);
+                });
+                updateControls();
+            });
+
+            function updateActiveNav() {
+                let current = sections[0].id;
+                sections.forEach(section => {
+                    if (window.scrollY >= section.offsetTop - 100) {
+                        current = section.id;
+                    }
+                });
+                if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+                    current = sections[sections.length - 1].id;
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+                });
+            }
+
+            const content = document.querySelector('.content');
+            content.addEventListener('click', toggleTitle);
+            content.addEventListener('keydown', toggleTitle);
+            setupMobileLayout();
+            mobile.addEventListener('change', setupMobileLayout);
+            layoutPreviews();
+            window.addEventListener('resize', layoutPreviews);
+            window.addEventListener('scroll', updateActiveNav);
+        });
+    </script>
 </body>
 
 
