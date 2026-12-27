@@ -599,10 +599,56 @@
             <button type="button" data-filter="methods" aria-pressed="false">Methods</button>
         </div>
         <div class="cards-container">
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MechCraft.webp">
+                    <img style="object-position: top" src="assets/img/MechCraft.jpg" alt="Mechanical assemblies modeled by MechCraft, including valves and pumps" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MechCraft: Physics-aware CAD for mechanical assemblies</div>
+                    <div class="card-info">Research · Dec 3, 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2612.10499" title="MechCraft: Towards Physics-Aware CAD Generation for Functional Mechanical Assemblies">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MechRobots.webp">
+                    <img class="full-figure" src="assets/img/MechRobots.jpg" alt="A full-body humanoid model in the CAD viewer from Jake Fitzgerald’s Claude demo" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Robot design with Claude and Codex</div>
+                    <div class="card-info">Jake Fitzgerald · 2026</div>
+                    <div class="card-links">
+                        <a href="https://x.com/earthtojake/status/2064535702138990855">Humanoid on X</a>
+                        <a href="https://x.com/earthtojake/status/2047436911657025858">Arm on X</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TextToCADAgent.webp">
+                    <img src="assets/img/TextToCADAgent.jpg" alt="A geared gripper with pink jaws and yellow pinions in the text-to-cad demo" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">A gear-driven gripper built with text-to-cad</div>
+                    <div class="card-info">Open-source tool</div>
+                    <div class="card-links">
+                        <a href="https://x.com/earthtojake/status/2057203608207466982">X demo</a>
+                        <a href="https://www.texttocad.dev/docs/cad">Guide</a>
+                        <a href="https://www.texttocad.dev/docs/fea">FEA</a>
+                        <a href="https://github.com/earthtojake/text-to-cad">Code</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="card" data-kind="benchmarks">
                 <picture>
                     <source type="image/webp" srcset="assets/img/CADFlow.webp">
-                    <img class="full-figure" src="assets/img/CADFlow.jpg" alt="A belt drive with its pulleys and belt visible inside a yellow guard" loading="eager" decoding="async">
+                    <img class="full-figure" src="assets/img/CADFlow.jpg" alt="CADFlow task illustration of an orange transport case with a sliding drawer" loading="eager" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">CADFlow: 130 professional CAD tasks</div>
@@ -618,96 +664,82 @@
 
             <div class="card" data-kind="tools">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/WorkflowCAD.webp">
-                    <img src="assets/img/WorkflowCAD.jpg" alt="A mechanical assembly in SolidWorks beside the Workflow-CAD task pane" loading="eager" decoding="async">
+                    <source type="image/webp" srcset="assets/img/Workpiece.webp">
+                    <img src="assets/img/Workpiece.jpg" alt="A radio-controlled plane, a model steam engine and an espresso machine designed in Workpiece" loading="eager" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">Workflow-CAD: Build and edit assemblies in SolidWorks</div>
-                    <div class="card-info">Add-in · Dec 16, 2026</div>
+                    <div class="card-title">Three CAD agents, three machines in Workpiece</div>
+                    <div class="card-info">Tobias Jacob · Dec 11, 2026</div>
                     <div class="card-links">
-                        <a href="https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0">Release</a>
-                        <a href="https://workflowcad.github.io/#video">Demo</a>
-                        <a href="https://arxiv.org/abs/2611.38444">Paper</a>
-                        <a href="https://github.com/workflowcad/Workflow-CAD">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" data-kind="benchmarks">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/BenchCAD21.webp">
-                    <img class="full-figure" src="assets/img/BenchCAD21.jpg" alt="A reference assembly and an agent’s reconstruction from the BenchCAD tasks" loading="eager" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">BenchCAD 2.1 Core: 100 hardware design tasks</div>
-                    <div class="card-info">Kaggle · Dec 8, 2026</div>
-                    <div class="card-links">
-                        <a href="https://www.kaggle.com/benchmarks/benchcad-org/benchcad-2-1-core">Results</a>
-                        <a href="https://www.benchcad.com/blog/benchcad-2-1">Blog</a>
-                        <a href="https://x.com/kaggle/status/2130377268794913089">X post</a>
-                        <a href="https://github.com/BenchCAD-org/benchcad-2-main">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" data-kind="methods">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/JunctionAgent.webp">
-                    <img class="full-figure" src="assets/img/JunctionAgent.jpg" alt="A partial scan, two reconstructions and the reference geometry at rib junctions" loading="eager" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">JunctionAgent: Rebuilding ribs and walls from partial scans</div>
-                    <div class="card-info">Research · Dec 24, 2026</div>
-                    <div class="card-links">
-                        <a href="https://wrmwcad.github.io/#video">Video</a>
-                        <a href="https://wrmwcad.github.io/">Project</a>
-                        <a href="https://arxiv.org/abs/2612.40423">Paper</a>
+                        <a href="https://workpiece.dev/blog/three-machines-in-an-evening">Blog</a>
+                        <a href="https://workpiece.dev/assets/blog/three-machines/steam-assembly.mp4">Video</a>
+                        <a href="https://workpiece.dev/app/?open=../examples/steam_engine/steam_engine.wpc">Engine</a>
+                        <a href="https://github.com/geop-cad/Workpiece/tree/main/examples">Code</a>
                     </div>
                 </div>
             </div>
 
             <div class="card" data-kind="tools">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/ClaudePrototype.webp">
-                    <img src="assets/img/ClaudePrototype.jpg" alt="A voice assistant hub from schematic and enclosure design to finished prototype" loading="eager" decoding="async">
+                    <source type="image/webp" srcset="assets/img/ZooEngine.webp">
+                    <img src="assets/img/ZooEngine.jpg" alt="The pistons and crankshaft assembled in Zoo Design Studio during Ben Friedel’s aircraft build" loading="eager" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">How Claude checked the fit of a circuit board in a 3D-printed case</div>
-                    <div class="card-info">Anthropic · Nov 9, 2026</div>
+                    <div class="card-title">Assembling an aircraft engine with Zookeeper</div>
+                    <div class="card-info">Ben Friedel · Aug–Dec 2026</div>
                     <div class="card-links">
-                        <a href="https://www.anthropic.com/research/claude-electronics-design">Blog</a>
-                        <a href="https://www.youtube.com/watch?v=vdYynH177h0">Video</a>
+                        <a href="https://zoo.dev/blog/bens-build-logs-single-engine-aircraft#7---sep-22-2026">Build log</a>
+                        <a href="https://x.com/zoodotdev/status/2130763811842040099">X post</a>
                     </div>
                 </div>
             </div>
 
-            <div class="card" data-kind="benchmarks">
+            <div class="card" data-kind="tools">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/CADAgentBench.webp">
-                    <img class="full-figure" src="assets/img/CADAgentBench.jpg" alt="Two mechanical design tasks alongside stress maps of the proposed parts" loading="eager" decoding="async">
+                    <source type="image/webp" srcset="assets/img/FusionMCP.webp">
+                    <img src="assets/img/FusionMCP.jpg" alt="Claude separates the keycaps, circuit board and base of a keyboard in Autodesk Fusion" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">CADAgentBench: From engineering drawings to stress tests</div>
-                    <div class="card-info">Benchmark · Dec 3, 2026</div>
+                    <div class="card-title">An exploded keyboard view in Autodesk Fusion</div>
+                    <div class="card-info">Product integration</div>
                     <div class="card-links">
-                        <a href="https://cadagentbench.github.io/">Project</a>
-                        <a href="https://arxiv.org/abs/2612.06015">Paper</a>
-                        <a href="https://github.com/cadagentbench/cadagentbench">Code</a>
-                        <a href="https://huggingface.co/datasets/Leoxx/CADAgentBench">Data</a>
+                        <a href="https://x.com/claudeai/status/2049143440508616863">X demo</a>
+                        <a href="https://aps.autodesk.com/blog/bringing-fusion-claude-creative-work">Blog</a>
+                        <a href="https://help.autodesk.com/view/fusion360/ENU/?guid=FMCP-OVERVIEW">Docs</a>
                     </div>
                 </div>
             </div>
 
             <div class="card" data-kind="methods">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/MechCraft.webp">
-                    <img src="assets/img/MechCraft.jpg" alt="Mechanical assemblies modeled by MechCraft, including valves and pumps" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/FunCAD.webp">
+                    <img class="full-figure" src="assets/img/FunCAD.jpg" alt="Seventy-five agent-designed mechanisms from FunCADBench, including clamps and transmissions" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">MechCraft: Towards Physics-Aware CAD Generation for Functional Mechanical Assemblies</div>
-                    <div class="card-info">Research · Dec 3, 2026</div>
+                    <div class="card-title">FunCAD: Can It Actually Work? Synthesizing Functional CAD Mechanisms</div>
+                    <div class="card-info">Technical report · Oct 19, 2026</div>
                     <div class="card-links">
-                        <a href="https://arxiv.org/abs/2612.10499">Paper</a>
+                        <a href="https://thegenlab.ai/funcad/#prototypes">Demo</a>
+                        <a href="https://arxiv.org/abs/2610.26861">Report</a>
+                        <a href="https://github.com/thegenlab/fun-CAD-harness">Code</a>
+                        <a href="https://thegenlab.ai/funcad/leaderboard/">Results</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorkflowCAD.webp">
+                    <img src="assets/img/WorkflowCAD.jpg" alt="A pumpjack assembly in the Workflow-CAD SolidWorks motion demo" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Workflow-CAD: Modeling a moving pumpjack in SolidWorks</div>
+                    <div class="card-info">Add-in · Dec 16, 2026</div>
+                    <div class="card-links">
+                        <a href="https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0">Release</a>
+                        <a href="https://workflowcad.github.io/#video">Demo</a>
+                        <a href="https://arxiv.org/abs/2611.38444">Paper</a>
+                        <a href="https://github.com/workflowcad/Workflow-CAD">Code</a>
                     </div>
                 </div>
             </div>
@@ -728,19 +760,67 @@
                 </div>
             </div>
 
-            <div class="card" data-kind="methods">
+            <div class="card" data-kind="tools">
                 <picture>
-                    <source type="image/webp" srcset="assets/img/FunCAD.webp">
-                    <img src="assets/img/FunCAD.jpg" alt="A printed mechanism with a handwheel and a sliding piston" loading="lazy" decoding="async">
+                    <source type="image/webp" srcset="assets/img/ClaudePrototype.webp">
+                    <img src="assets/img/ClaudePrototype.jpg" alt="A voice assistant hub from schematic and enclosure design to finished prototype" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
-                    <div class="card-title">FunCAD: Can It Actually Work? Synthesizing Functional CAD Mechanisms</div>
-                    <div class="card-info">Technical report · Oct 19, 2026</div>
+                    <div class="card-title">How Claude checked the fit of a circuit board in a 3D-printed case</div>
+                    <div class="card-info">Anthropic · Nov 9, 2026</div>
                     <div class="card-links">
-                        <a href="https://thegenlab.ai/funcad/#prototypes">Demo</a>
-                        <a href="https://arxiv.org/abs/2610.26861">Report</a>
-                        <a href="https://github.com/thegenlab/fun-CAD-harness">Code</a>
-                        <a href="https://thegenlab.ai/funcad/leaderboard/">Results</a>
+                        <a href="https://www.anthropic.com/research/claude-electronics-design">Blog</a>
+                        <a href="https://www.youtube.com/watch?v=vdYynH177h0">Video</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/BenchCAD21.webp">
+                    <img class="full-figure" src="assets/img/BenchCAD21.jpg" alt="A reference assembly and an agent’s reconstruction from the BenchCAD tasks" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">BenchCAD 2.1 Core: 100 hardware design tasks</div>
+                    <div class="card-info">Kaggle · Dec 8, 2026</div>
+                    <div class="card-links">
+                        <a href="https://www.kaggle.com/benchmarks/benchcad-org/benchcad-2-1-core">Results</a>
+                        <a href="https://www.benchcad.com/blog/benchcad-2-1">Blog</a>
+                        <a href="https://x.com/kaggle/status/2130377268794913089">X post</a>
+                        <a href="https://github.com/BenchCAD-org/benchcad-2-main">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/JunctionAgent.webp">
+                    <img class="full-figure" src="assets/img/JunctionAgent.jpg" alt="A partial scan, two reconstructions and the reference geometry at rib junctions" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">JunctionAgent: Rebuilding ribs and walls from partial scans</div>
+                    <div class="card-info">Research · Dec 24, 2026</div>
+                    <div class="card-links">
+                        <a href="https://wrmwcad.github.io/#video">Video</a>
+                        <a href="https://wrmwcad.github.io/">Project</a>
+                        <a href="https://arxiv.org/abs/2612.40423">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CADAgentBench.webp">
+                    <img class="full-figure" src="assets/img/CADAgentBench.jpg" alt="Two mechanical design tasks alongside stress maps of the proposed parts" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CADAgentBench: From engineering drawings to stress tests</div>
+                    <div class="card-info">Benchmark · Dec 3, 2026</div>
+                    <div class="card-links">
+                        <a href="https://cadagentbench.github.io/">Project</a>
+                        <a href="https://arxiv.org/abs/2612.06015">Paper</a>
+                        <a href="https://github.com/cadagentbench/cadagentbench">Code</a>
+                        <a href="https://huggingface.co/datasets/Leoxx/CADAgentBench">Data</a>
                     </div>
                 </div>
             </div>
@@ -772,22 +852,6 @@
                     <div class="card-links">
                         <a href="https://openai.com/index/accelerating-engineering-for-the-physical-world/">Blog</a>
                         <a href="https://images.ctfassets.net/kftzwdyauwt9/5aP4AhwHhDUmDxisSLcb2X/12114476f73d643b73dffe90b819cc0c/prototype-device-enclosure-diagram.png">Drawing</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" data-kind="tools">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/TextToCADAgent.webp">
-                    <img class="full-figure" src="assets/img/TextToCADAgent.jpg" alt="Meshing gears in the text-to-cad development toolkit" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">text-to-cad: Build STEP assemblies and check them under load</div>
-                    <div class="card-info">Open-source tool</div>
-                    <div class="card-links">
-                        <a href="https://www.texttocad.dev/docs/cad">Guide</a>
-                        <a href="https://www.texttocad.dev/docs/fea">FEA</a>
-                        <a href="https://github.com/earthtojake/text-to-cad">Code</a>
                     </div>
                 </div>
             </div>
@@ -890,6 +954,7 @@
                     <div class="card-info">Onshape · Mar 4, 2026</div>
                     <div class="card-links">
                         <a href="https://www.onshape.com/en/blog/adam-ai-app-store-cad-co-pilot">Blog</a>
+                        <a href="https://x.com/adamdotnew/status/2047795078912172122">X post</a>
                     </div>
                 </div>
             </div>
@@ -953,21 +1018,6 @@
                         <a href="https://zoo.dev/blog/announcing-zookeeper">Demo</a>
                         <a href="https://zoo.dev/docs/zoo-design-studio/zookeeper#run-a-simulation">Simulation</a>
                         <a href="https://zoo.dev/docs/developer-tools/mcp">MCP</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" data-kind="tools">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/FusionMCP.webp">
-                    <img src="assets/img/FusionMCP.jpg" alt="A keyboard assembly in Autodesk Fusion alongside a request for an exploded view" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Autodesk Fusion MCP</div>
-                    <div class="card-info">Product integration</div>
-                    <div class="card-links">
-                        <a href="https://aps.autodesk.com/blog/bringing-fusion-claude-creative-work">Blog</a>
-                        <a href="https://help.autodesk.com/view/fusion360/ENU/?guid=FMCP-OVERVIEW">Docs</a>
                     </div>
                 </div>
             </div>
