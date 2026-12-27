@@ -15,9 +15,9 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 1520px;
+            max-width: 1680px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 20px clamp(20px, 5vw - 24px, 72px);
             background-color: #f5f5f5;
         }
 
@@ -312,6 +312,23 @@
             background-color: #edf0f3;
         }
 
+        @media (min-width: 1280px) {
+            .cards-container {
+                --columns: 4;
+                gap: 16px;
+            }
+
+            .card img {
+                height: auto;
+                aspect-ratio: 1.8;
+            }
+
+            .card-content {
+                padding: 13px;
+                font-size: 15px;
+            }
+        }
+
         @media (max-width: 1023px) {
             .cards-container {
                 --columns: 2;
@@ -320,7 +337,7 @@
 
         @media (max-width: 768px) {
             body {
-                padding: 12px;
+                padding: 12px clamp(12px, 4vw, 20px);
             }
 
             h1 {
@@ -2928,12 +2945,13 @@
 
             function layoutPreviews() {
                 const columns = Number(getComputedStyle(groups[0].grid).getPropertyValue('--columns'));
-                if (previewSize === columns * 2) {
+                const nextPreviewSize = columns * 3;
+                if (previewSize === nextPreviewSize) {
                     updateMobileTitles();
                     updateActiveNav();
                     return;
                 }
-                previewSize = columns * 2;
+                previewSize = nextPreviewSize;
                 groups.forEach(group => {
                     const { grid, cards, extraGrid } = group;
                     const size = grid.childElementCount;
