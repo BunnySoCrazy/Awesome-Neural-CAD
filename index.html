@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Awesome Neural CAD</title>
+    <meta name="description" content="Explore CAD agents, live benchmarks, engineering demos, technical reports, and research on parametric modeling, reconstruction, and design.">
     <link rel="shortcut icon" href="./assets/logo/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="./assets/logo/favicon-96x96.png?v=2" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="./assets/logo/favicon.svg?v=2" sizes="any" />
@@ -306,10 +307,80 @@
             width: 100%;
         }
 
-        #agents--tool-use .card img {
+        #cad-agents .card img {
             height: auto;
             aspect-ratio: 16 / 9;
             background-color: #edf0f3;
+        }
+
+        #agents--tool-use {
+            display: block;
+        }
+
+        #cad-agents .card img.full-figure {
+            object-fit: contain;
+            background: white;
+        }
+
+        #cad-agents .card-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 10px;
+        }
+
+        #cad-agents .card-links a {
+            margin-right: 0;
+        }
+
+        .agent-filters:not([hidden]) {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-right: auto;
+        }
+
+        .agent-filters button {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #465464;
+            font: 600 14px Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        .agent-filters button:hover {
+            background: #e9ecef;
+        }
+
+        .agent-filters button[aria-pressed="true"] {
+            color: #075da5;
+            background: #dcedfc;
+        }
+
+        @media (max-width: 959px) {
+            #cad-agents .section-heading {
+                flex-wrap: wrap;
+            }
+
+            .agent-filters {
+                order: 1;
+                flex-basis: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .agent-filters button {
+                flex: auto;
+                padding: 10px 4px;
+                font-size: clamp(12px, 3.5vw, 14px);
+            }
+
+            #cad-agents .card-links:has(a:nth-child(4)) {
+                display: grid;
+                grid-template-columns: auto auto;
+                justify-content: start;
+            }
         }
 
         @media (min-width: 1280px) {
@@ -489,7 +560,7 @@
         </a>
 
         <p>
-            The first curated list of neural CAD papers with visual previews, now including CAD agents and tools.
+            A visual guide to CAD agents, benchmarks, tools, and research.
         </p>
         <a href="https://github.com/BunnySoCrazy/Awesome-Neural-CAD" class="github-button" target="_blank">
             <i class="fab fa-github"></i>
@@ -504,8 +575,8 @@
             <summary><i class="fas fa-list-ul" aria-hidden="true"></i>Browse topics</summary>
             <nav aria-label="Topics">
                 <ul class="nav-menu">
+                    <li><a href="#cad-agents">CAD Agents</a></li>
                     <li><a href="#generation">Generation</a></li>
-                    <li><a href="#agents--tool-use">Agents &amp; Tool Use</a></li>
                     <li><a href="#reconstruction">Reconstruction</a></li>
                     <li><a href="#abstraction">Abstraction</a></li>
                     <li><a href="#analysis">Analysis</a></li>
@@ -518,6 +589,504 @@
 
 <div class="content">
 
+    <section id="cad-agents" class="section" aria-labelledby="agents--tool-use-title">
+        <span id="agents--tool-use"></span>
+        <h2 class="section-title" id="agents--tool-use-title">CAD Agents</h2>
+        <div class="agent-filters" role="group" aria-label="Filter CAD agents" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="tools" aria-pressed="false">Demos &amp; tools</button>
+            <button type="button" data-filter="benchmarks" aria-pressed="false">Benchmarks</button>
+            <button type="button" data-filter="methods" aria-pressed="false">Methods</button>
+        </div>
+        <div class="cards-container">
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CADFlow.webp">
+                    <img class="full-figure" src="assets/img/CADFlow.jpg" alt="A belt drive with its pulleys and belt visible inside a yellow guard" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CADFlow: 130 professional CAD tasks</div>
+                    <div class="card-info">Benchmark · Dec 24, 2026</div>
+                    <div class="card-links">
+                        <a href="https://cadflowbench.github.io/#films">Demo</a>
+                        <a href="https://cadflowbench.github.io/#leaderboard">Results</a>
+                        <a href="https://arxiv.org/abs/2612.41332">Paper</a>
+                        <a href="https://github.com/wangyuchi369/CADFlow_Bench">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/WorkflowCAD.webp">
+                    <img src="assets/img/WorkflowCAD.jpg" alt="A mechanical assembly in SolidWorks beside the Workflow-CAD task pane" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Workflow-CAD: Build and edit assemblies in SolidWorks</div>
+                    <div class="card-info">Add-in · Dec 16, 2026</div>
+                    <div class="card-links">
+                        <a href="https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0">Release</a>
+                        <a href="https://workflowcad.github.io/#video">Demo</a>
+                        <a href="https://arxiv.org/abs/2611.38444">Paper</a>
+                        <a href="https://github.com/workflowcad/Workflow-CAD">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/BenchCAD21.webp">
+                    <img class="full-figure" src="assets/img/BenchCAD21.jpg" alt="A reference assembly and an agent’s reconstruction from the BenchCAD tasks" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">BenchCAD 2.1 Core: 100 hardware design tasks</div>
+                    <div class="card-info">Kaggle · Dec 8, 2026</div>
+                    <div class="card-links">
+                        <a href="https://www.kaggle.com/benchmarks/benchcad-org/benchcad-2-1-core">Results</a>
+                        <a href="https://www.benchcad.com/blog/benchcad-2-1">Blog</a>
+                        <a href="https://x.com/kaggle/status/2130377268794913089">X post</a>
+                        <a href="https://github.com/BenchCAD-org/benchcad-2-main">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/JunctionAgent.webp">
+                    <img class="full-figure" src="assets/img/JunctionAgent.jpg" alt="A partial scan, two reconstructions and the reference geometry at rib junctions" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">JunctionAgent: Rebuilding ribs and walls from partial scans</div>
+                    <div class="card-info">Research · Dec 24, 2026</div>
+                    <div class="card-links">
+                        <a href="https://wrmwcad.github.io/#video">Video</a>
+                        <a href="https://wrmwcad.github.io/">Project</a>
+                        <a href="https://arxiv.org/abs/2612.40423">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/ClaudePrototype.webp">
+                    <img src="assets/img/ClaudePrototype.jpg" alt="A voice assistant hub from schematic and enclosure design to finished prototype" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">How Claude checked the fit of a circuit board in a 3D-printed case</div>
+                    <div class="card-info">Anthropic · Nov 9, 2026</div>
+                    <div class="card-links">
+                        <a href="https://www.anthropic.com/research/claude-electronics-design">Blog</a>
+                        <a href="https://www.youtube.com/watch?v=vdYynH177h0">Video</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CADAgentBench.webp">
+                    <img class="full-figure" src="assets/img/CADAgentBench.jpg" alt="Two mechanical design tasks alongside stress maps of the proposed parts" loading="eager" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CADAgentBench: From engineering drawings to stress tests</div>
+                    <div class="card-info">Benchmark · Dec 3, 2026</div>
+                    <div class="card-links">
+                        <a href="https://cadagentbench.github.io/">Project</a>
+                        <a href="https://arxiv.org/abs/2612.06015">Paper</a>
+                        <a href="https://github.com/cadagentbench/cadagentbench">Code</a>
+                        <a href="https://huggingface.co/datasets/Leoxx/CADAgentBench">Data</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MechCraft.webp">
+                    <img src="assets/img/MechCraft.jpg" alt="Mechanical assemblies modeled by MechCraft, including valves and pumps" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">MechCraft: Towards Physics-Aware CAD Generation for Functional Mechanical Assemblies</div>
+                    <div class="card-info">Research · Dec 3, 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2612.10499">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/FeatureScriptMCP.webp">
+                    <img src="assets/img/FeatureScriptMCP.jpg" alt="Parametric mechanical parts and the FeatureScript code used to build them" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Five ways to use the Onshape FeatureScript MCP server</div>
+                    <div class="card-info">Onshape · Sep 30, 2026</div>
+                    <div class="card-links">
+                        <a href="https://www.onshape.com/en/blog/featurescript-mcp-server-use-cases-text-code-cad">Blog</a>
+                        <a href="https://www.onshape.com/en/blog/get-started-featurescript-mcp-server">Guide</a>
+                        <a href="https://www.onshape.com/en/resource-center/tech-tips/connect-featurescript-mcp-server-claude-code">Setup</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/FunCAD.webp">
+                    <img src="assets/img/FunCAD.jpg" alt="A printed mechanism with a handwheel and a sliding piston" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">FunCAD: Can It Actually Work? Synthesizing Functional CAD Mechanisms</div>
+                    <div class="card-info">Technical report · Oct 19, 2026</div>
+                    <div class="card-links">
+                        <a href="https://thegenlab.ai/funcad/#prototypes">Demo</a>
+                        <a href="https://arxiv.org/abs/2610.26861">Report</a>
+                        <a href="https://github.com/thegenlab/fun-CAD-harness">Code</a>
+                        <a href="https://thegenlab.ai/funcad/leaderboard/">Results</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/ParamCADBench.webp">
+                    <img class="full-figure" src="assets/img/ParamCADBench.jpg" alt="Oblique and axial views of a parametric part from the FreeCAD editing tasks" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Parametric CAD Bench v3: Create and edit FreeCAD models from text and drawings</div>
+                    <div class="card-info">gNucleus AI · Nov 2, 2026</div>
+                    <div class="card-links">
+                        <a href="https://www.cadbench.ai/cad-bench/leaderboard">Leaderboard</a>
+                        <a href="https://www.cadbench.ai/cad-bench/news/cad-bench-v3-paper">Blog</a>
+                        <a href="https://arxiv.org/abs/2611.02659">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/AstraEnclosure.webp">
+                    <img class="full-figure" src="assets/img/AstraEnclosure.jpg" alt="OpenAI’s engineering drawing of the prototype enclosure" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">How Astra designed a device enclosure around a circuit board</div>
+                    <div class="card-info">OpenAI · Nov 3, 2026</div>
+                    <div class="card-links">
+                        <a href="https://openai.com/index/accelerating-engineering-for-the-physical-world/">Blog</a>
+                        <a href="https://images.ctfassets.net/kftzwdyauwt9/5aP4AhwHhDUmDxisSLcb2X/12114476f73d643b73dffe90b819cc0c/prototype-device-enclosure-diagram.png">Drawing</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/TextToCADAgent.webp">
+                    <img class="full-figure" src="assets/img/TextToCADAgent.jpg" alt="Meshing gears in the text-to-cad development toolkit" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">text-to-cad: Build STEP assemblies and check them under load</div>
+                    <div class="card-info">Open-source tool</div>
+                    <div class="card-links">
+                        <a href="https://www.texttocad.dev/docs/cad">Guide</a>
+                        <a href="https://www.texttocad.dev/docs/fea">FEA</a>
+                        <a href="https://github.com/earthtojake/text-to-cad">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/PySWBench.webp">
+                    <img class="full-figure" src="assets/img/PySWBench.jpg" alt="A blind flange before and after a change to its central opening in SolidWorks" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">PySWBench: A Native CAD Generation Benchmark with Agentic Evaluation</div>
+                    <div class="card-info">Benchmark · Nov 30, 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2611.40526">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="benchmarks">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CADWorld.webp">
+                    <img src="assets/img/CADWorld.jpg" alt="A FreeCAD workflow from a new document to an extrusion and hole pattern" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CADWorld: Computer-Use Benchmark for Long-Horizon Computer-Aided Design</div>
+                    <div class="card-info">Benchmark · Sep 14, 2026</div>
+                    <div class="card-links">
+                        <a href="https://cad-world.github.io/#gallery">Tasks</a>
+                        <a href="https://arxiv.org/abs/2609.16251">Paper</a>
+                        <a href="https://github.com/Zdong104/CADWORLD">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/DeciCAD.webp">
+                    <img src="assets/img/DeciCAD.jpg" alt="An editable ring and post created in FreeCAD by DeciCAD" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">DeciCAD: Harness-Grounded Learning of Action Policies for CAD Agents</div>
+                    <div class="card-info">Research · Oct 15, 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2610.21755">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CADFather.webp">
+                    <img class="full-figure" src="assets/img/CADFather.jpg" alt="A target chain link and two successive stages of reconstruction" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CADFather: Autonomous CAD Reconstruction through Coordinated Tool Use</div>
+                    <div class="card-info">Research · Oct 6, 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2610.09127">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/MESkills.webp">
+                    <img src="assets/img/MESkills.jpg" alt="An illustrated engineer planning the design and analysis tasks in the lab’s video tour" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Mechanical Engineering Skills: CAD modeling, simulation and manufacturing checks</div>
+                    <div class="card-info">Barati Farimani Lab, CMU</div>
+                    <div class="card-links">
+                        <a href="https://baratilab.github.io/mechanical-engineering-skills/#design--cad">Examples</a>
+                        <a href="https://baratilab.github.io/mechanical-engineering-skills/videos.html">Video</a>
+                        <a href="https://github.com/BaratiLab/mechanical-engineering-skills">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/OnshapeIsaac.webp">
+                    <img src="assets/img/OnshapeIsaac.jpg" alt="An Onshape assembly and a simulation readiness check in the agent panel" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">How Onshape and NVIDIA agents prepare CAD assemblies for Isaac Sim</div>
+                    <div class="card-info">Onshape · Jun 1, 2026</div>
+                    <div class="card-links">
+                        <a href="https://www.onshape.com/en/blog/multi-agent-orchestration-cad-robotics-ptc-onshape-nvidia">Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/AdamOnshape.webp">
+                    <img src="assets/img/AdamOnshape.jpg" alt="An Onshape part with the Adam AI feature editing panel" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Adam AI: Clean up a feature tree and extract variables in Onshape</div>
+                    <div class="card-info">Onshape · Mar 4, 2026</div>
+                    <div class="card-links">
+                        <a href="https://www.onshape.com/en/blog/adam-ai-app-store-cad-co-pilot">Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/CADMAGEDDON.webp">
+                    <img src="assets/img/CADMAGEDDON.jpg" alt="Examples of polygonal meshes and their reconstructed CAD geometry" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CADMAGEDDON: High-Fidelity CAD Reconstruction with Local Inference</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2611.22563">Paper</a>
+                        <a href="https://github.com/kulibinai/cadmageddon">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/AgenticCADedit.webp">
+                    <img src="assets/img/AgenticCADedit.jpg" alt="An assembly before and after an agent adds a block and fasteners" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">AgenticCADedit: A Stateful, Tool-Mediated Agentic Approach to Multimodal 3D CAD Editing</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2609.29621">Paper</a>
+                        <a href="https://agenticcadedit.github.io/">Project</a>
+                        <a href="https://github.com/agenticCADedit/agenticCADedit">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/FreeCADMCP.webp">
+                    <img src="assets/img/FreeCADMCP.jpg" alt="A bolt-hole flange built with an agent in a FreeCAD viewport" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">FreeCAD MCP</div>
+                    <div class="card-info">Open-source tool</div>
+                    <div class="card-links">
+                        <a href="https://github.com/neka-nat/freecad-mcp">Code</a>
+                        <a href="https://github.com/neka-nat/freecad-mcp/blob/main/docs/examples.md">Demos</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Zookeeper.webp">
+                    <img src="assets/img/Zookeeper.jpg" alt="A parametric model created in Zoo Design Studio with Zookeeper" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Zoo Zookeeper</div>
+                    <div class="card-info">Product and technical blog</div>
+                    <div class="card-links">
+                        <a href="https://zoo.dev/research/zookeeper">Blog</a>
+                        <a href="https://zoo.dev/blog/announcing-zookeeper">Demo</a>
+                        <a href="https://zoo.dev/docs/zoo-design-studio/zookeeper#run-a-simulation">Simulation</a>
+                        <a href="https://zoo.dev/docs/developer-tools/mcp">MCP</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/FusionMCP.webp">
+                    <img src="assets/img/FusionMCP.jpg" alt="A keyboard assembly in Autodesk Fusion alongside a request for an exploded view" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Autodesk Fusion MCP</div>
+                    <div class="card-info">Product integration</div>
+                    <div class="card-links">
+                        <a href="https://aps.autodesk.com/blog/bringing-fusion-claude-creative-work">Blog</a>
+                        <a href="https://help.autodesk.com/view/fusion360/ENU/?guid=FMCP-OVERVIEW">Docs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/ArtisanCAD.webp">
+                    <img src="assets/img/ArtisanCAD.jpg" alt="Industrial CAD part variants generated by ArtisanCAD" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">ArtisanCAD: An Industrial-Level CAD Agent with Expert-Grounded Knowledge Distillation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2607.05750">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/IterCAD.webp">
+                    <img src="assets/img/IterCAD.jpg" alt="A CAD part before and after IterCAD adds two cylindrical bosses" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">IterCAD: An Iterative Multimodal Agent for Visually-Grounded CAD Generation and Editing</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2606.13368">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/AgentCAD.webp">
+                    <img src="assets/img/AgentCAD.jpg" alt="A model in the AgentCAD workbench" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">AgentCAD</div>
+                    <div class="card-info">Open-source project</div>
+                    <div class="card-links">
+                        <a href="https://github.com/n3r/AgentCAD">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="tools">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/Build123dMCP.webp">
+                    <img src="assets/img/Build123dMCP.jpg" alt="Isometric render of a validated mounting bracket built with build123d-mcp" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">build123d-mcp</div>
+                    <div class="card-info">Open-source tool</div>
+                    <div class="card-links">
+                        <a href="https://github.com/pzfreo/build123d-mcp">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/ToolCAD.webp">
+                    <img src="assets/img/ToolCAD.jpg" alt="A mount before and after ToolCAD adds a reinforcing rib" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">ToolCAD: Exploring Tool-Using Large Language Models in Text-to-CAD Generation with Reinforcement Learning</div>
+                    <div class="card-info">Findings of ACL 2026</div>
+                    <div class="card-links">
+                        <a href="https://aclanthology.org/2026.findings-acl.1160/">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/PhysicsInTheLoop.webp">
+                    <img src="assets/img/PhysicsInTheLoop.jpg" alt="CAD design examples evaluated under different loading requirements" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Physics-in-the-Loop: A Hybrid Agentic Architecture for Validated CAD Engineering Design</div>
+                    <div class="card-info">IJCAI 2026</div>
+                    <div class="card-links">
+                        <a href="https://ijcai.org/proceedings/2026/714">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/ProCAD.webp">
+                    <img src="assets/img/ProCAD.jpg" alt="Clarify Before You Draw: Proactive Agents for Robust Text-to-CAD Generation" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">Clarify Before You Draw: Proactive Agents for Robust Text-to-CAD Generation</div>
+                    <div class="card-info">arXiv 2026</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2602.03045">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-kind="methods">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/cadassistant.webp">
+                    <img src="assets/img/cadassistant.jpg" alt="CAD-Assistant examples of CAD tasks and resulting models" loading="lazy" decoding="async">
+                </picture>
+                <div class="card-content">
+                    <div class="card-title">CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers</div>
+                    <div class="card-info">ICCV 2025</div>
+                    <div class="card-links">
+                        <a href="https://arxiv.org/abs/2412.13810">Paper</a>
+                        <a href="https://cadassistant.github.io/">Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Generation Section -->
     <div id="generation" class="section">
         <h2 class="section-title">Generation</h2>
@@ -526,7 +1095,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/CADKnitter.webp">
-                    <img src="assets/img/CADKnitter.jpg" alt="Two assemblies with orange complementary parts fitted to blue input CAD models" loading="eager" decoding="async">
+                    <img src="assets/img/CADKnitter.jpg" alt="Two assemblies with orange complementary parts fitted to blue input CAD models" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">CADKnitter: Compositional CAD Generation from Text and Geometry Guidance</div>
@@ -540,7 +1109,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/FlowARBRep.webp">
-                    <img src="assets/img/FlowARBRep.jpg" alt="Stages of face-level generation above a gallery of generated B-rep models" loading="eager" decoding="async">
+                    <img src="assets/img/FlowARBRep.jpg" alt="Stages of face-level generation above a gallery of generated B-rep models" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">FlowAR-BRep: Interleaved Autoregression and Flow Matching for Single-Stage B-Rep Generation</div>
@@ -554,7 +1123,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/Intent2CAD.webp">
-                    <img src="assets/img/Intent2CAD.jpg" alt="Reference parts and generated CAD models across text-to-CAD representations" loading="eager" decoding="async">
+                    <img src="assets/img/Intent2CAD.jpg" alt="Reference parts and generated CAD models across text-to-CAD representations" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation</div>
@@ -568,7 +1137,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/DreamCAD.webp">
-                    <img src="assets/img/DreamCAD.jpg" alt="Colorful CAD models generated from text, reference images, and point clouds" loading="eager" decoding="async">
+                    <img src="assets/img/DreamCAD.jpg" alt="Colorful CAD models generated from text, reference images, and point clouds" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">DreamCAD: Scaling Multi-modal CAD Generation using Differentiable Parametric Surfaces</div>
@@ -582,7 +1151,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/ParaCAD.webp">
-                    <img src="assets/img/ParaCAD.jpg" alt="Autoregressive B-Rep Shape Generation with Parametric Surfaces" loading="eager" decoding="async">
+                    <img src="assets/img/ParaCAD.jpg" alt="Autoregressive B-Rep Shape Generation with Parametric Surfaces" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">Autoregressive B-Rep Shape Generation with Parametric Surfaces</div>
@@ -596,7 +1165,7 @@
             <div class="card">
                 <picture>
                     <source type="image/webp" srcset="assets/img/BrepForge.webp">
-                    <img src="assets/img/BrepForge.jpg" alt="BrepForge: Factorized B-rep Synthesis via Wireframe Composition and Boundary-Conditioned Surface Instantiation" loading="eager" decoding="async">
+                    <img src="assets/img/BrepForge.jpg" alt="BrepForge: Factorized B-rep Synthesis via Wireframe Composition and Boundary-Conditioned Surface Instantiation" loading="lazy" decoding="async">
                 </picture>
                 <div class="card-content">
                     <div class="card-title">BrepForge: Factorized B-rep Synthesis via Wireframe Composition and Boundary-Conditioned Surface Instantiation</div>
@@ -1337,186 +1906,6 @@
         
         </div>
     </div>
-
-    <section id="agents--tool-use" class="section" aria-labelledby="agents--tool-use-title">
-        <h2 class="section-title" id="agents--tool-use-title">Agents &amp; Tool Use</h2>
-        <div class="cards-container">
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/FreeCADMCP.webp">
-                    <img src="assets/img/FreeCADMCP.jpg" alt="A bolt-hole flange built with an agent in a FreeCAD viewport" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">FreeCAD MCP</div>
-                    <div class="card-info">Open-source tool</div>
-                    <div class="card-links">
-                        <a href="https://github.com/neka-nat/freecad-mcp">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/CADMAGEDDON.webp">
-                    <img src="assets/img/CADMAGEDDON.jpg" alt="Examples of polygonal meshes and their reconstructed CAD geometry" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">CADMAGEDDON: High-Fidelity CAD Reconstruction with Local Inference</div>
-                    <div class="card-info">arXiv 2026</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/abs/2611.22563">Paper</a>
-                        <a href="https://github.com/kulibinai/cadmageddon">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/AgenticCADedit.webp">
-                    <img src="assets/img/AgenticCADedit.jpg" alt="An assembly before and after an agent adds a block and fasteners" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">AgenticCADedit: A Stateful, Tool-Mediated Agentic Approach to Multimodal 3D CAD Editing</div>
-                    <div class="card-info">arXiv 2026</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/abs/2609.29621">Paper</a>
-                        <a href="https://agenticcadedit.github.io/">Project</a>
-                        <a href="https://github.com/agenticCADedit/agenticCADedit">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/AgentCAD.webp">
-                    <img src="assets/img/AgentCAD.jpg" alt="A model in the AgentCAD workbench" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">AgentCAD</div>
-                    <div class="card-info">Open-source project</div>
-                    <div class="card-links">
-                        <a href="https://github.com/n3r/AgentCAD">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Build123dMCP.webp">
-                    <img src="assets/img/Build123dMCP.jpg" alt="Isometric render of a validated mounting bracket built with build123d-mcp" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">build123d-mcp</div>
-                    <div class="card-info">Open-source tool</div>
-                    <div class="card-links">
-                        <a href="https://github.com/pzfreo/build123d-mcp">Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/FusionMCP.webp">
-                    <img src="assets/img/FusionMCP.jpg" alt="A keyboard assembly in Autodesk Fusion alongside a request for an exploded view" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Autodesk Fusion MCP</div>
-                    <div class="card-info">Product integration</div>
-                    <div class="card-links">
-                        <a href="https://aps.autodesk.com/blog/bringing-fusion-claude-creative-work">Blog</a>
-                        <a href="https://help.autodesk.com/view/fusion360/ENU/?guid=FMCP-OVERVIEW">Docs</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/Zookeeper.webp">
-                    <img src="assets/img/Zookeeper.jpg" alt="A parametric model created in Zoo Design Studio with Zookeeper" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Zoo Zookeeper</div>
-                    <div class="card-info">Product and technical blog</div>
-                    <div class="card-links">
-                        <a href="https://zoo.dev/research/zookeeper">Technical blog</a>
-                        <a href="https://zoo.dev/blog/announcing-zookeeper">Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/cadassistant.webp">
-                    <img src="assets/img/cadassistant.jpg" alt="CAD-Assistant examples of CAD tasks and resulting models" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers</div>
-                    <div class="card-info">ICCV 2025</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/abs/2412.13810">Paper</a>
-                        <a href="https://cadassistant.github.io/">Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/ToolCAD.webp">
-                    <img src="assets/img/ToolCAD.jpg" alt="A mount before and after ToolCAD adds a reinforcing rib" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">ToolCAD: Exploring Tool-Using Large Language Models in Text-to-CAD Generation with Reinforcement Learning</div>
-                    <div class="card-info">Findings of ACL 2026</div>
-                    <div class="card-links">
-                        <a href="https://aclanthology.org/2026.findings-acl.1160/">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/IterCAD.webp">
-                    <img src="assets/img/IterCAD.jpg" alt="A CAD part before and after IterCAD adds two cylindrical bosses" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">IterCAD: An Iterative Multimodal Agent for Visually-Grounded CAD Generation and Editing</div>
-                    <div class="card-info">arXiv 2026</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/abs/2606.13368">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/ArtisanCAD.webp">
-                    <img src="assets/img/ArtisanCAD.jpg" alt="Industrial CAD part variants generated by ArtisanCAD" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">ArtisanCAD: An Industrial-Level CAD Agent with Expert-Grounded Knowledge Distillation</div>
-                    <div class="card-info">arXiv 2026</div>
-                    <div class="card-links">
-                        <a href="https://arxiv.org/abs/2607.05750">Paper</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <picture>
-                    <source type="image/webp" srcset="assets/img/PhysicsInTheLoop.webp">
-                    <img src="assets/img/PhysicsInTheLoop.jpg" alt="CAD design examples evaluated under different loading requirements" loading="lazy" decoding="async">
-                </picture>
-                <div class="card-content">
-                    <div class="card-title">Physics-in-the-Loop: A Hybrid Agentic Architecture for Validated CAD Engineering Design</div>
-                    <div class="card-info">IJCAI 2026</div>
-                    <div class="card-links">
-                        <a href="https://ijcai.org/proceedings/2026/714">Paper</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
             <!-- Reconstruction Section -->
             <div id="reconstruction" class="section">
@@ -2898,6 +3287,31 @@
                 section.append(row, extra);
 
                 const group = { grid, cards, extra, extraGrid, row, toggle, title, count, expanded: false };
+                const filters = section.querySelector('.agent-filters');
+                if (filters) {
+                    heading.insertBefore(filters, count);
+                    filters.hidden = false;
+                    count.setAttribute('aria-live', 'polite');
+
+                    function filterCards(kind) {
+                        group.cards = kind === 'all' ? cards : cards.filter(card => card.dataset.kind === kind);
+                        grid.replaceChildren(...group.cards.slice(0, previewSize));
+                        extraGrid.replaceChildren(...group.cards.slice(previewSize));
+                        filters.querySelectorAll('button').forEach(button => {
+                            button.setAttribute('aria-pressed', button.dataset.filter === kind);
+                        });
+                    }
+
+                    filters.addEventListener('click', event => {
+                        const button = event.target.closest('button');
+                        if (!button || button.getAttribute('aria-pressed') === 'true') return;
+                        filterCards(button.dataset.filter);
+                        setExpanded(group, false);
+                    });
+                    group.resetFilter = () => {
+                        if (group.cards !== cards) filterCards('all');
+                    };
+                }
                 toggle.addEventListener('click', () => setExpanded(group, !group.expanded));
                 collapse.addEventListener('click', () => {
                     setExpanded(group, false);
@@ -2969,6 +3383,7 @@
             toggleAll.addEventListener('click', () => {
                 const expand = toggleAll.getAttribute('aria-expanded') !== 'true';
                 groups.forEach(group => {
+                    if (expand && group.resetFilter) group.resetFilter();
                     group.expanded = expand;
                     renderGroup(group);
                 });
